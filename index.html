@@ -151,8 +151,8 @@
         </div>
     </div>
 
-    <audio id="bgMusic" loop>
-        <source src="/images/forU.mp3" type="audio/mpeg">
+    <audio id="bgMusic" loop preload="auto">
+        <source src="images/forU.mp3" type="audio/mpeg">
     </audio>
 </body>
 <script>
@@ -191,10 +191,7 @@
         music.currentTime = 0; // mulai dari awal
         music.volume = 0.4; // biar ga terlalu kenceng
         music.play();
-        close.addEventListener('click', function () {
-        boxmail.classList.remove('active')
-        music.pause();
-    })
+        
         $(".box__letter").slideDown()
         setTimeout(function () {
             $(".letter__border").slideDown();
@@ -264,6 +261,8 @@
     close.addEventListener('click', function () {
         boxmail.classList.remove('active')
     })
+
+    music.play().catch(err => console.log("Autoplay blocked:", err));
 </script>
 
 </html>
